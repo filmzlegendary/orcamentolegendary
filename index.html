@@ -175,7 +175,7 @@ fieldset{scroll-margin-top:90px}
   <div class="topo"><div class="prog" id="prog"></div>
   <p class="etq" id="etq"></p></div>
   <form id="f" novalidate>
-   <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
    <fieldset class="on">
     <legend>Sobre vocês</legend><p class="leg">Para sabermos com quem vamos conversar.</p>
@@ -233,10 +233,9 @@ fieldset{scroll-margin-top:90px}
   </form>
 
   <div id="fim" hidden>
-   <h2 style="color:var(--gold)">Recebemos o pedido de vocês</h2>
+   <h2 style="color:var(--gold)">Falta só um toque</h2>
    <p class="leg" id="fimTxt" style="margin-top:14px;font-size:17px"></p>
-   <p class="st" id="status" role="status" aria-live="polite"></p>
-   <a class="cta" id="zap" href="#">Falar com a gente no WhatsApp</a>
+   <a class="cta" id="zap" href="#">Enviar meu pedido pelo WhatsApp <span aria-hidden="true">→</span></a>
    <p class="leg" style="margin-top:14px">WhatsApp (62) 9 9509-7047 · filmz.legendary@gmail.com</p>
   </div>
  </div>
@@ -267,7 +266,7 @@ fieldset{scroll-margin-top:90px}
 <script>
 {
 // ===== CONFIGURAÇÃO =====
-const EMAIL_DESTINO='filmz.legendary@gmail.com';   // pedidos chegam aqui (FormSubmit)
+const WEB3FORMS_KEY='956c279d-2795-4c04-b542-90bc95b6749e';   // chave do Web3Forms (chega no e-mail cadastrado em web3forms.com)
 const WHATS='5562995097047';
 
 const COB=[['mk_noiva','Making Of da noiva','A preparação: os detalhes e os momentos antes do sim'],['mk_noivo','Making Of do noivo','A preparação do noivo e dos padrinhos'],['cerimonia','Cerimônia','A entrada, os votos e as alianças'],['recepcao','Recepção','A festa, os brindes e a pista']];
@@ -331,22 +330,20 @@ $('#voltar').onclick=()=>{passo(at-1);topo()};
 f.addEventListener('submit',e=>{
   e.preventDefault();const err=valida();if(err){$('#erro').textContent=err;return}
   if(at<sets.length-1){passo(at+1);topo();return}
-  if(f._honey.value)return;
+  if(f.botcheck.checked)return;
   const d=dados(),cod=codigo(d),linhas=texto(d);
   const zap=`https://wa.me/${WHATS}?text=`+encodeURIComponent(`Olá, Legendary Films! Acabamos de montar nosso pedido no site.\n\n${linhas.slice(0,2).join('\n')}\n\nCódigo do pedido:\n${cod}`);
   // mostra a tela final na hora; o envio acontece por trás
   f.hidden=true;$('.topo').hidden=true;$('#fim').hidden=false;$('#zap').href=zap;
-  $('#fimTxt').textContent=`Obrigado, ${d.noiva} e ${d.noivo}! Em breve entramos em contato pelo WhatsApp com a proposta exclusiva de vocês em PDF.`;
-  status('envio','Enviando o pedido…');
+  $('#fimTxt').textContent=`${d.noiva} e ${d.noivo}, o pedido de vocês está pronto! Agora é só tocar no botão abaixo e nos mandar pelo WhatsApp: a mensagem já vai escrita, e a gente começa a preparar a proposta exclusiva de vocês.`;
   $('#fim').scrollIntoView({behavior:'smooth'});
   enviar(d,cod,linhas);
 });
-function status(cls,txt){const el=$('#status');el.className='st '+cls;el.textContent=txt}
 // formulário simples (sem JSON): o navegador não precisa de uma consulta extra antes de enviar
 function corpo(d,cod,linhas){
   const fd=new FormData();
   const add=(k,v)=>fd.append(k,v);
-  add('_subject',`Novo pedido de proposta: ${d.noiva} & ${d.noivo}`);add('_template','table');add('_captcha','false');
+  add('access_key',WEB3FORMS_KEY);add('subject',`Novo pedido de proposta: ${d.noiva} & ${d.noivo}`);add('from_name','Site Legendary Films');add('replyto',d.email);
   add('Noiva',d.noiva);add('Noivo',d.noivo);add('E-mail',d.email);add('WhatsApp',d.whats);
   linhas.slice(1).forEach(l=>{const[k,...r]=l.split(': ');add(k,r.join(': '))});
   add('Código do pedido (cole no gerador)',cod);
@@ -355,17 +352,16 @@ function corpo(d,cod,linhas){
 async function tentar(d,cod,linhas,ms){
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);
   try{
-    const r=await fetch(`https://formsubmit.co/ajax/${EMAIL_DESTINO}`,{method:'POST',body:corpo(d,cod,linhas),headers:{Accept:'application/json'},keepalive:true,signal:ctl.signal});
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:corpo(d,cod,linhas),headers:{Accept:'application/json'},keepalive:true,signal:ctl.signal});
     const j=await r.json().catch(()=>({}));
+    console.log('[pedido] e-mail:',r.status,JSON.stringify(j));
     return r.ok&&String(j.success)==='true';
   }catch(x){return false}finally{clearTimeout(t)}
 }
+// cópia do pedido por e-mail para a Legendary, em silêncio: a noiva não espera nem vê nada disso
 async function enviar(d,cod,linhas){
-  let ok=await tentar(d,cod,linhas,12000);
-  if(!ok){status('envio','Conexão lenta, tentando de novo…');ok=await tentar(d,cod,linhas,15000)}
-  if(ok){status('ok','Pedido enviado ✓');return}
-  status('falha','Não conseguimos confirmar o envio pela internet. Toquem no botão abaixo para mandar o pedido pelo WhatsApp: a mensagem já vai pronta.');
-  $('#zap').textContent='Enviar o pedido pelo WhatsApp';
+  if(!WEB3FORMS_KEY||WEB3FORMS_KEY.includes('COLE'))return console.warn('[pedido] falta a chave do Web3Forms');
+  if(!await tentar(d,cod,linhas,12000))await tentar(d,cod,linhas,15000);
 }
 passo(0);
 // vídeo da abertura: versão leve no celular
