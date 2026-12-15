@@ -114,6 +114,11 @@ label.f textarea{min-height:110px;resize:vertical}
 .lgpd{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:14px;color:var(--mute)}
 .lgpd input{width:22px;height:22px;accent-color:var(--gold);flex:none;margin-top:2px}
 .hp{position:absolute;left:-9999px}
+.st{font-size:15px;margin:0 0 22px;display:flex;gap:10px;align-items:center;color:var(--mute)}
+.st.envio::before{content:"";width:14px;height:14px;border:2px solid #5B513B;border-top-color:var(--gold);border-radius:50%;animation:gira .8s linear infinite;flex:none}
+.st.ok{color:var(--gold-l);font-weight:600}
+.st.falha{color:#E8B4A0}
+@keyframes gira{to{transform:rotate(360deg)}}
 fieldset{scroll-margin-top:90px}
 @media(max-width:700px){
  .form{padding:40px 16px 0}
@@ -230,6 +235,7 @@ fieldset{scroll-margin-top:90px}
   <div id="fim" hidden>
    <h2 style="color:var(--gold)">Recebemos o pedido de vocês</h2>
    <p class="leg" id="fimTxt" style="margin-top:14px;font-size:17px"></p>
+   <p class="st" id="status" role="status" aria-live="polite"></p>
    <a class="cta" id="zap" href="#">Falar com a gente no WhatsApp</a>
    <p class="leg" style="margin-top:14px">WhatsApp (62) 9 9509-7047 · filmz.legendary@gmail.com</p>
   </div>
@@ -322,28 +328,45 @@ function valida(){
 }
 const topo=()=>sets[at].scrollIntoView({behavior:'smooth',block:'start'});
 $('#voltar').onclick=()=>{passo(at-1);topo()};
-f.addEventListener('submit',async e=>{
+f.addEventListener('submit',e=>{
   e.preventDefault();const err=valida();if(err){$('#erro').textContent=err;return}
   if(at<sets.length-1){passo(at+1);topo();return}
   if(f._honey.value)return;
   const d=dados(),cod=codigo(d),linhas=texto(d);
-  $('#seguir').disabled=true;$('#seguir').textContent='Enviando…';
   const zap=`https://wa.me/${WHATS}?text=`+encodeURIComponent(`Olá, Legendary Films! Acabamos de montar nosso pedido no site.\n\n${linhas.slice(0,2).join('\n')}\n\nCódigo do pedido:\n${cod}`);
-  let ok=false;
-  try{
-    const r=await fetch(`https://formsubmit.co/ajax/${EMAIL_DESTINO}`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({_subject:`Novo pedido de proposta: ${d.noiva} & ${d.noivo}`,_template:'table',_captcha:'false',
-        Noiva:d.noiva,Noivo:d.noivo,'E-mail':d.email,WhatsApp:d.whats,...Object.fromEntries(linhas.slice(1).map(l=>{const[k,...r]=l.split(': ');return[k,r.join(': ')]})),
-        'Código do pedido (cole no gerador)':cod})});
-    ok=r.ok;
-  }catch(x){ok=false}
-  f.hidden=true;$('#prog').hidden=true;$('#etq').hidden=true;$('#fim').hidden=false;
-  $('#zap').href=zap;
-  $('#fimTxt').textContent=ok
-    ?`Obrigado, ${d.noiva} e ${d.noivo}! Já estamos com o pedido de vocês. Em breve entramos em contato pelo WhatsApp com a proposta exclusiva em PDF. Se quiserem adiantar a conversa, é só tocar no botão abaixo.`
-    :`Não conseguimos enviar o pedido automaticamente. Toquem no botão abaixo para mandar o pedido pelo nosso WhatsApp: a mensagem já vai pronta.`;
+  // mostra a tela final na hora; o envio acontece por trás
+  f.hidden=true;$('.topo').hidden=true;$('#fim').hidden=false;$('#zap').href=zap;
+  $('#fimTxt').textContent=`Obrigado, ${d.noiva} e ${d.noivo}! Em breve entramos em contato pelo WhatsApp com a proposta exclusiva de vocês em PDF.`;
+  status('envio','Enviando o pedido…');
   $('#fim').scrollIntoView({behavior:'smooth'});
+  enviar(d,cod,linhas);
 });
+function status(cls,txt){const el=$('#status');el.className='st '+cls;el.textContent=txt}
+// formulário simples (sem JSON): o navegador não precisa de uma consulta extra antes de enviar
+function corpo(d,cod,linhas){
+  const fd=new FormData();
+  const add=(k,v)=>fd.append(k,v);
+  add('_subject',`Novo pedido de proposta: ${d.noiva} & ${d.noivo}`);add('_template','table');add('_captcha','false');
+  add('Noiva',d.noiva);add('Noivo',d.noivo);add('E-mail',d.email);add('WhatsApp',d.whats);
+  linhas.slice(1).forEach(l=>{const[k,...r]=l.split(': ');add(k,r.join(': '))});
+  add('Código do pedido (cole no gerador)',cod);
+  return fd;
+}
+async function tentar(d,cod,linhas,ms){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);
+  try{
+    const r=await fetch(`https://formsubmit.co/ajax/${EMAIL_DESTINO}`,{method:'POST',body:corpo(d,cod,linhas),headers:{Accept:'application/json'},keepalive:true,signal:ctl.signal});
+    const j=await r.json().catch(()=>({}));
+    return r.ok&&String(j.success)==='true';
+  }catch(x){return false}finally{clearTimeout(t)}
+}
+async function enviar(d,cod,linhas){
+  let ok=await tentar(d,cod,linhas,12000);
+  if(!ok){status('envio','Conexão lenta, tentando de novo…');ok=await tentar(d,cod,linhas,15000)}
+  if(ok){status('ok','Pedido enviado ✓');return}
+  status('falha','Não conseguimos confirmar o envio pela internet. Toquem no botão abaixo para mandar o pedido pelo WhatsApp: a mensagem já vai pronta.');
+  $('#zap').textContent='Enviar o pedido pelo WhatsApp';
+}
 passo(0);
 // vídeo da abertura: versão leve no celular
 const v=document.getElementById('heroV');
