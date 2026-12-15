@@ -1,0 +1,14 @@
+SITE DE PEDIDOS · LEGENDARY FILMS
+==================================
+Esta pasta é o site público. Suba a pasta inteira no Cloudflare Pages
+(Workers & Pages > Create > Pages > Upload assets).
+
+Antes de divulgar:
+1. Abra o site já publicado e envie UM pedido de teste.
+2. O FormSubmit vai mandar um e-mail de ativação para filmz.legendary@gmail.com.
+   Clique em "Activate Form". A partir daí todo pedido chega no seu e-mail.
+3. Para mudar o e-mail ou o WhatsApp, edite as duas linhas no início do
+   <script> do index.html (EMAIL_DESTINO e WHATS).
+
+Cada pedido chega com um "Código do pedido" (começa com LF1.).
+Copie esse código e cole no gerador de propostas.

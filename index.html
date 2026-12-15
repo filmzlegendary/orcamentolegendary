@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0D10">
+<title>Legendary Films · Monte o filme do seu casamento</title>
+<meta name="claude:search" content="Página da Legendary Films, produtora de filmes de casamento, onde os noivos montam o pedido do filme do casamento. Um formulário em etapas pede os dados do casal, do evento, os momentos que querem registrar e a faixa de investimento, sem mostrar preços. Visual escuro e elegante, com fotos de casamento, verde-petróleo e dourado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital@0;1&family=Italiana&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0A0D10;--green:#163737;--navy:#101E2F;--gold:#B59159;--gold-l:#D2B27E;--cream:#EEE7DA;--mute:#A9A399;--line:#2C3438}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--ink);color:var(--cream);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Cardo,Georgia,serif;font-weight:400;line-height:1.05}
+a{color:var(--gold-l)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:92svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2;background:#0A0D10}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0A0D10b8 0%,#0A0D1000 24%,#0A0D1000 38%,#0A0D10d0 72%,var(--ink)),linear-gradient(90deg,#0A0D1099,#0A0D1000 65%)}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,5vw,56px)}
+.logo{font-family:Cardo,serif;letter-spacing:.16em;color:var(--gold);font-size:20px;line-height:1;text-align:center}
+.logo small{display:block;font:500 9px Montserrat;letter-spacing:.6em;margin-top:4px;padding-left:.6em}
+.nav a{font-size:14px;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px}
+.hero .in{padding:0 clamp(16px,5vw,56px) 9svh;max-width:1240px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(44px,8vw,96px);color:var(--cream);max-width:12ch}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{max-width:46ch;color:#D8D1C4;margin:18px 0 28px;font-size:17px}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:#12161A;font:600 15px Montserrat;padding:16px 26px;border:0;border-radius:2px;text-decoration:none;cursor:pointer;min-height:48px}
+.cta:hover{background:var(--gold-l)}
+@media(max-width:700px){
+ .hero{min-height:100svh}
+ .hero .in{padding-bottom:calc(7svh + env(safe-area-inset-bottom))}
+ .hero p{font-size:16px;margin:14px 0 22px}
+ .hero .cta{width:100%;justify-content:center}
+ .nav{padding-top:calc(16px + env(safe-area-inset-top))}
+}
+.cta:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-within{outline:2px solid var(--gold-l);outline-offset:3px}
+</style>
+<header class="hero">
+  <video id="heroV" autoplay muted loop playsinline preload="auto" aria-label="Trechos de um filme de casamento da Legendary Films"></video>
+  <nav class="nav"><div class="logo">LEGENDARY<small>FILMS</small></div><a href="https://www.instagram.com/4klegendary/">Instagram</a></nav>
+  <div class="in">
+    <h1>Monte o filme do <em>seu casamento</em></h1>
+    <p>Conte para a gente como vai ser o grande dia e o que vocês querem eternizar. Em poucos minutos, montamos uma proposta exclusiva para vocês dois.</p>
+    <a class="cta" href="#pedido">Começar meu pedido <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<style>
+.como{background:var(--green);padding:64px clamp(16px,5vw,56px)}
+.como .w{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px}
+.como h2{font-size:clamp(30px,4vw,44px);color:var(--gold);grid-column:1/-1}
+.passo{border-top:1px solid #6C5C40;padding-top:18px}
+.passo b{font-family:Cardo,serif;font-size:34px;color:var(--gold);font-weight:400;display:block;line-height:1}
+.passo h3{font-size:22px;margin:10px 0 6px}
+.passo p{color:#C9D1CC;font-size:15px}
+@media(max-width:700px){.como{padding:44px 20px}.como .w{gap:22px}.passo{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding-top:14px}.passo b{grid-row:span 2;font-size:28px}.passo h3{margin:0 0 2px;font-size:20px}}
+</style>
+<section class="como">
+  <div class="w">
+    <h2>Como funciona</h2>
+    <div class="passo"><b>I</b><h3>Vocês contam</h3><p>Preenchem os dados do casal, do evento e os momentos que querem no filme.</p></div>
+    <div class="passo"><b>II</b><h3>Nós montamos</h3><p>Com base no pedido, preparamos uma proposta personalizada, feita só para vocês.</p></div>
+    <div class="passo"><b>III</b><h3>A gente conversa</h3><p>Entramos em contato pelo WhatsApp e enviamos a proposta completa em PDF.</p></div>
+  </div>
+</section>
+
+<style>
+.form{padding:72px clamp(16px,5vw,56px) 96px;background:var(--ink)}
+.form .w{max-width:880px;margin:0 auto}
+.form h2{font-size:clamp(34px,5vw,52px)}
+.form h2 em{color:var(--gold);font-style:italic}
+.prog{display:flex;gap:6px;margin:28px 0 8px}
+.prog i{flex:1;height:3px;background:var(--line)}
+.prog i.on{background:var(--gold)}
+.etq{font-size:14px;color:var(--mute);margin-bottom:28px}
+fieldset{border:0;padding:0;display:none}
+fieldset.on{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+legend{font-family:Cardo,serif;font-size:30px;color:var(--cream);margin-bottom:6px;padding:0}
+.leg{color:var(--mute);margin-bottom:22px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 20px}
+label.f{display:block;font-size:14px;color:var(--mute)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:6px;background:#121A1F;border:1px solid var(--line);border-radius:2px;color:var(--cream);font:16px Montserrat;padding:13px 14px;min-height:48px}
+label.f textarea{min-height:110px;resize:vertical}
+.q{font-size:15px;color:var(--cream);margin:26px 0 10px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:block;border:1px solid #4A4436;padding:11px 16px;font-size:15px;cursor:pointer;min-height:46px;border-radius:2px;transition:.2s}
+.chip input:checked+span{background:var(--gold);color:#12161A;border-color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.card{position:relative;display:block;cursor:pointer}
+.card input{position:absolute;opacity:0}
+.card div{height:100%;background:#111A1F;border:1px solid var(--line);padding:18px 18px 16px;border-radius:2px;transition:.2s}
+.card b{font-family:Cardo,serif;font-weight:400;font-size:22px;display:block;line-height:1.1}
+.card small{display:block;color:var(--mute);font-size:13px;margin-top:6px;line-height:1.45}
+.card div::after{content:"";position:absolute;top:14px;right:14px;width:18px;height:18px;border:1px solid #5B513B;border-radius:50%}
+.card input:checked+div{background:var(--green);border-color:var(--gold)}
+.card input:checked+div::after{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 4px var(--green)}
+.card input:focus-visible+div{outline:2px solid var(--gold-l);outline-offset:2px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.voltar{background:none;border:1px solid #4A4436;color:var(--cream);font:500 15px Montserrat;padding:14px 22px;min-height:48px;cursor:pointer;border-radius:2px}
+.erro{color:#E8B4A0;font-size:14px;margin-top:14px;min-height:20px}
+.resumo{background:#111A1F;border:1px solid var(--line);padding:20px;font-size:15px;line-height:1.8}
+.resumo b{color:var(--gold-l);font-weight:500}
+.lgpd{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:14px;color:var(--mute)}
+.lgpd input{width:22px;height:22px;accent-color:var(--gold);flex:none;margin-top:2px}
+.hp{position:absolute;left:-9999px}
+fieldset{scroll-margin-top:90px}
+@media(max-width:700px){
+ .form{padding:40px 16px 0}
+ .form h2{font-size:32px}
+ .topo{position:sticky;top:0;z-index:5;background:var(--ink);padding:10px 0 2px;margin:0 -16px;padding-inline:16px;padding-top:calc(10px + env(safe-area-inset-top))}
+ .prog{margin:0 0 6px}
+ .etq{margin-bottom:6px;font-size:13px}
+ legend{font-size:26px;margin-top:14px}
+ .leg{margin-bottom:16px}
+ .q{margin:22px 0 10px}
+ .grid{gap:14px}
+ .cards{grid-template-columns:1fr 1fr;gap:10px}
+ .card div{padding:14px 14px 12px}
+ .card b{font-size:18px;padding-right:18px}
+ .card small{font-size:12.5px}
+ .card div::after{top:12px;right:10px;width:16px;height:16px}
+ .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .chip span{text-align:center;padding:12px 8px;font-size:14px}
+ .nav2{position:sticky;bottom:0;z-index:5;background:var(--ink);margin:24px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex-wrap:nowrap}
+ .nav2 .cta{flex:1;justify-content:center}
+ .erro{margin-top:10px}
+ #fim{padding-bottom:48px}#fim .cta{width:100%;justify-content:center}
+}
+</style>
+<style>
+.eq{background:var(--ink);padding:88px clamp(16px,5vw,56px) 24px}
+.eq .w{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,80px);align-items:center}
+.eq figure{margin:0 14px 14px 0;position:relative;isolation:isolate}
+.eq img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.eq figure::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid #6C5C40;z-index:-1}
+.eq h2{font-size:clamp(34px,5vw,56px)}
+.eq h2 em{color:var(--gold);font-style:italic}
+.eq p{color:#CFC8BB;margin-top:18px;max-width:52ch}
+.eq .sel{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.eq .sel b{display:block;font-family:Cardo,serif;font-weight:400;font-size:34px;color:var(--gold);line-height:1}
+.eq .sel span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.eq .w{grid-template-columns:1fr}.eq figure{max-width:440px}}
+</style>
+<section class="eq">
+ <div class="w">
+  <figure><img src="img/equipe.jpg" alt="A equipe da Legendary Films, sorrindo, de terno preto" loading="lazy"></figure>
+  <div>
+   <h2>Quem vai filmar <em>o dia de vocês</em></h2>
+   <p>Somos a Legendary Films, uma produtora de Goiânia que filma casamentos desde 2021. A gente acredita que um filme de casamento não é só registro: é a forma de vocês reviverem o dia do jeito que ele foi sentido.</p>
+   <p>No grande dia, cuidamos de cada momento com atenção aos detalhes e discrição, para que vocês só se preocupem em viver.</p>
+   <div class="sel"><div><b>2021</b><span>filmando histórias de amor</span></div><div><b>Do making of</b><span>à última música da festa</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="form" id="pedido">
+ <div class="w">
+  <h2>Seu <em>pedido</em></h2>
+  <div class="topo"><div class="prog" id="prog"></div>
+  <p class="etq" id="etq"></p></div>
+  <form id="f" novalidate>
+   <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+   <fieldset class="on">
+    <legend>Sobre vocês</legend><p class="leg">Para sabermos com quem vamos conversar.</p>
+    <div class="grid">
+     <label class="f">Nome da noiva<input name="noiva" autocomplete="off" autocapitalize="words" enterkeyhint="next" required></label>
+     <label class="f">Nome do noivo<input name="noivo" autocomplete="off" autocapitalize="words" enterkeyhint="next" required></label>
+     <label class="f">E-mail<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" enterkeyhint="next" required></label>
+     <label class="f">WhatsApp<input name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(62) 9 0000-0000" maxlength="16" enterkeyhint="done" required></label>
+    </div>
+   </fieldset>
+
+   <fieldset>
+    <legend>O grande dia</legend><p class="leg">Onde e quando a história de vocês acontece.</p>
+    <div class="grid">
+     <label class="f">Data do casamento<input name="data" type="date" required></label>
+     <label class="f">Cidade<input name="cidade" autocapitalize="words" required></label>
+     <label class="f">Local da cerimônia<input name="local_cer" placeholder="Igreja, espaço, praia…"></label>
+     <label class="f">Local da recepção<input name="local_rec" placeholder="Se for em outro lugar"></label>
+    </div>
+    <p class="q">Quantos convidados, mais ou menos?</p>
+    <div class="chips" data-radio="conv"></div>
+   </fieldset>
+
+   <fieldset>
+    <legend>O filme de vocês</legend><p class="leg">Escolham o que querem registrar. Pode marcar quantos quiser.</p>
+    <p class="q">Quais momentos vamos filmar?</p>
+    <div class="cards" id="cob"></div>
+    <p class="q">Duração do filme principal (Short Film)</p>
+    <div class="cards" id="sf"></div>
+    <p class="q">Querem incluir algum destes?</p>
+    <div class="cards" id="ext"></div>
+   </fieldset>
+
+   <fieldset>
+    <legend>Investimento</legend><p class="leg">Isso nos ajuda a montar uma proposta que caiba no planejamento de vocês.</p>
+    <p class="q">Orçamento estimado do casamento todo</p>
+    <div class="chips" data-radio="orc"></div>
+    <div class="grid" style="margin-top:22px">
+     <label class="f">Para o vídeo, a partir de<select name="vmin"></select></label>
+     <label class="f">Para o vídeo, até<select name="vmax"></select></label>
+    </div>
+    <p class="q">Como conheceram a Legendary?</p>
+    <div class="chips" data-radio="origem"></div>
+    <label class="f" style="margin-top:22px">Algo mais que a gente deva saber?<textarea name="obs" placeholder="Estilo do casamento, horários, um momento especial que não pode faltar…"></textarea></label>
+   </fieldset>
+
+   <fieldset>
+    <legend>Tudo certo?</legend><p class="leg">Confiram o pedido antes de enviar.</p>
+    <div class="resumo" id="resumo"></div>
+    <label class="lgpd"><input type="checkbox" id="ok"><span>Autorizo a Legendary Films a usar estes dados apenas para preparar a proposta e entrar em contato comigo. Eles não serão compartilhados com terceiros.</span></label>
+   </fieldset>
+
+   <p class="erro" id="erro" role="alert"></p>
+   <div class="nav2"><button type="button" class="voltar" id="voltar" hidden>← Voltar</button><button type="submit" class="cta" id="seguir">Continuar →</button></div>
+  </form>
+
+  <div id="fim" hidden>
+   <h2 style="color:var(--gold)">Recebemos o pedido de vocês</h2>
+   <p class="leg" id="fimTxt" style="margin-top:14px;font-size:17px"></p>
+   <a class="cta" id="zap" href="#">Falar com a gente no WhatsApp</a>
+   <p class="leg" style="margin-top:14px">WhatsApp (62) 9 9509-7047 · filmz.legendary@gmail.com</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.fixo{display:none}
+@media(max-width:700px){
+ .fixo{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#0A0D10f2;border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+ .fixo.on{transform:none}
+ .fixo .cta{width:100%;justify-content:center}
+}
+</style>
+<div class="fixo" id="fixo"><a class="cta" href="#pedido">Montar meu pedido <span aria-hidden="true">→</span></a></div>
+
+<style>
+.rod{background:var(--green);padding:48px clamp(16px,5vw,56px) calc(48px + env(safe-area-inset-bottom));text-align:center}
+.rod .logo{margin-bottom:18px}
+.rod p{color:#C9D1CC;font-size:14px}
+.rod a{margin:0 10px}
+</style>
+<footer class="rod">
+ <div class="logo">LEGENDARY<small>FILMS</small></div>
+ <p><a href="https://www.instagram.com/4klegendary/">@4klegendary</a><a href="https://www.youtube.com/@4klegendaryfilms">YouTube</a></p>
+ <p style="margin-top:10px">filmz.legendary@gmail.com · (62) 9 9509-7047 · Goiânia</p>
+</footer>
+
+<script>
+{
+// ===== CONFIGURAÇÃO =====
+const EMAIL_DESTINO='filmz.legendary@gmail.com';   // pedidos chegam aqui (FormSubmit)
+const WHATS='5562995097047';
+
+const COB=[['mk_noiva','Making Of da noiva','A preparação: os detalhes e os momentos antes do sim'],['mk_noivo','Making Of do noivo','A preparação do noivo e dos padrinhos'],['cerimonia','Cerimônia','A entrada, os votos e as alianças'],['recepcao','Recepção','A festa, os brindes e a pista']];
+const SF=[['sf35','3 a 5 minutos','Um resumo emocionante do dia'],['sf810','8 a 10 minutos','A história completa, com calma'],['sf1315','13 a 15 minutos','O filme mais completo, cada detalhe'],['','Ainda não sei','A gente ajuda a escolher']];
+const EXT=[['reel','Reel','Vídeo vertical de até 2 minutos para as redes'],['prewedding','Pré Wedding','Ensaio em vídeo antes do casamento'],['sameday','Sameday Edit','Um filme editado e exibido na própria festa'],['integra','Vídeo na íntegra','A cerimônia completa, sem cortes']];
+const CONV=['Até 100','100 a 200','200 a 300','Mais de 300'];
+const ORC=['Até R$ 50 mil','R$ 50 a 100 mil','R$ 100 a 200 mil','Acima de R$ 200 mil','Prefiro não dizer'];
+const FAIXAS=['R$ 2.000','R$ 3.000','R$ 4.000','R$ 5.000','R$ 6.000','R$ 8.000','R$ 10.000','R$ 12.000','R$ 15.000+'];
+const ORIG=['Instagram','Indicação','Google','Vi em um casamento','Outro'];
+const TITULOS=['Sobre vocês','O grande dia','O filme','Investimento','Revisão'];
+const $=s=>document.querySelector(s),f=$('#f');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const card=(nm,tipo,[v,t,d],chk)=>`<label class="card"><input type="${tipo}" name="${nm}" value="${v}" ${chk?'checked':''}><div><b>${t}</b><small>${d}</small></div></label>`;
+$('#cob').innerHTML=COB.map(x=>card('cob','checkbox',x,x[0]==='cerimonia')).join('');
+$('#sf').innerHTML=SF.map(x=>card('sf','radio',x,x[0]==='sf810')).join('');
+$('#ext').innerHTML=EXT.map(x=>card('ext','checkbox',x,x[0]==='reel')).join('');
+const chips=(nm,arr)=>arr.map(v=>`<label class="chip"><input type="radio" name="${nm}" value="${v}"><span>${v}</span></label>`).join('');
+document.querySelector('[data-radio=conv]').innerHTML=chips('conv',CONV);
+document.querySelector('[data-radio=orc]').innerHTML=chips('orc',ORC);
+document.querySelector('[data-radio=origem]').innerHTML=chips('origem',ORIG);
+f.vmin.innerHTML='<option value="">Escolha</option>'+FAIXAS.map(v=>`<option>${v}</option>`).join('');
+f.vmax.innerHTML='<option value="">Escolha</option>'+FAIXAS.map(v=>`<option>${v}</option>`).join('');
+
+const sets=[...f.querySelectorAll('fieldset')];let at=0;
+function passo(n){
+  at=n;sets.forEach((s,i)=>s.classList.toggle('on',i===n));
+  $('#prog').innerHTML=sets.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('');
+  $('#etq').textContent=`Etapa ${n+1} de ${sets.length} · ${TITULOS[n]}`;
+  $('#voltar').hidden=n===0;$('#seguir').textContent=n===sets.length-1?'Enviar pedido':'Continuar →';
+  $('#erro').textContent='';if(n===sets.length-1)resumo();
+}
+function dados(){
+  const v=n=>(f[n]?.value||'').trim(),r=n=>f.querySelector(`[name=${n}]:checked`)?.value||'';
+  const cob=[...f.querySelectorAll('[name=cob]:checked')].map(i=>i.value),ext=[...f.querySelectorAll('[name=ext]:checked')].map(i=>i.value);
+  const h=new Date(),p=n=>String(n).padStart(2,'0');
+  return{v:1,noiva:v('noiva'),noivo:v('noivo'),email:v('email'),whats:v('whats'),data:v('data'),cidade:v('cidade'),local_cer:v('local_cer'),local_rec:v('local_rec'),
+    conv:r('conv'),orc:r('orc'),vmin:v('vmin'),vmax:v('vmax'),itens:[...cob,...ext],sf:r('sf'),origem:r('origem'),obs:v('obs'),enviado:`${p(h.getDate())}/${p(h.getMonth()+1)}/${h.getFullYear()}`};
+}
+function codigo(d){const b=new TextEncoder().encode(JSON.stringify(d));let s='';b.forEach(x=>s+=String.fromCharCode(x));return 'LF1.'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+const nome=id=>[...COB,...SF,...EXT].find(x=>x[0]===id)?.[1]||'';
+const dataBR=s=>s?s.split('-').reverse().join('/'):'';
+function texto(d){
+  return [`Noivos: ${d.noiva} & ${d.noivo}`,`Data: ${dataBR(d.data)} · ${d.cidade}`,`Locais: ${[d.local_cer,d.local_rec].filter(Boolean).join(' / ')||'—'}`,`Convidados: ${d.conv||'—'}`,
+   `Cobertura: ${d.itens.filter(i=>COB.some(c=>c[0]===i)).map(nome).join(', ')||'—'}`,`Short Film: ${d.sf?nome(d.sf):'Ainda não sei'}`,
+   `Extras: ${d.itens.filter(i=>EXT.some(c=>c[0]===i)).map(nome).join(', ')||'—'}`,`Orçamento do casamento: ${d.orc||'—'}`,`Para o vídeo: ${d.vmin||'—'} até ${d.vmax||'—'}`,
+   `Como conheceu: ${d.origem||'—'}`,`Observações: ${d.obs||'—'}`];
+}
+function resumo(){$('#resumo').innerHTML=texto(dados()).map(l=>{const[k,...r]=l.split(': ');return`<b>${esc(k)}:</b> ${esc(r.join(': '))}`}).join('<br>')}
+function valida(){
+  const s=sets[at];
+  for(const el of s.querySelectorAll('[required]')){if(!el.value.trim()){el.focus();return 'Preencham os campos para continuar.'}}
+  if(at===0&&!/^\S+@\S+\.\S+$/.test(f.email.value))return 'Confiram o e-mail.';
+  if(at===0&&f.whats.value.replace(/\D/g,'').length<10)return 'Confiram o WhatsApp com DDD.';
+  if(at===2&&!f.querySelector('[name=cob]:checked'))return 'Escolham pelo menos um momento para filmarmos.';
+  if(at===sets.length-1&&!$('#ok').checked)return 'Para enviar, marquem a autorização de uso dos dados.';
+  return '';
+}
+const topo=()=>sets[at].scrollIntoView({behavior:'smooth',block:'start'});
+$('#voltar').onclick=()=>{passo(at-1);topo()};
+f.addEventListener('submit',async e=>{
+  e.preventDefault();const err=valida();if(err){$('#erro').textContent=err;return}
+  if(at<sets.length-1){passo(at+1);topo();return}
+  if(f._honey.value)return;
+  const d=dados(),cod=codigo(d),linhas=texto(d);
+  $('#seguir').disabled=true;$('#seguir').textContent='Enviando…';
+  const zap=`https://wa.me/${WHATS}?text=`+encodeURIComponent(`Olá, Legendary Films! Acabamos de montar nosso pedido no site.\n\n${linhas.slice(0,2).join('\n')}\n\nCódigo do pedido:\n${cod}`);
+  let ok=false;
+  try{
+    const r=await fetch(`https://formsubmit.co/ajax/${EMAIL_DESTINO}`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:`Novo pedido de proposta: ${d.noiva} & ${d.noivo}`,_template:'table',_captcha:'false',
+        Noiva:d.noiva,Noivo:d.noivo,'E-mail':d.email,WhatsApp:d.whats,...Object.fromEntries(linhas.slice(1).map(l=>{const[k,...r]=l.split(': ');return[k,r.join(': ')]})),
+        'Código do pedido (cole no gerador)':cod})});
+    ok=r.ok;
+  }catch(x){ok=false}
+  f.hidden=true;$('#prog').hidden=true;$('#etq').hidden=true;$('#fim').hidden=false;
+  $('#zap').href=zap;
+  $('#fimTxt').textContent=ok
+    ?`Obrigado, ${d.noiva} e ${d.noivo}! Já estamos com o pedido de vocês. Em breve entramos em contato pelo WhatsApp com a proposta exclusiva em PDF. Se quiserem adiantar a conversa, é só tocar no botão abaixo.`
+    :`Não conseguimos enviar o pedido automaticamente. Toquem no botão abaixo para mandar o pedido pelo nosso WhatsApp: a mensagem já vai pronta.`;
+  $('#fim').scrollIntoView({behavior:'smooth'});
+});
+passo(0);
+// vídeo da abertura: versão leve no celular
+const v=document.getElementById('heroV');
+const emPe=innerHeight>innerWidth;
+v.poster=emPe?'img/poster-vertical.jpg':'img/poster.jpg';
+const economia=navigator.connection&&navigator.connection.saveData;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||economia){v.removeAttribute('autoplay')}
+else{v.src=emPe?'img/hero-vertical.mp4':'img/hero-1080.mp4';v.play().catch(()=>{})}
+// barra fixa "Montar meu pedido": aparece depois da abertura, some no formulário
+const fixo=$('#fixo');let heroVis=true,formVis=false;
+const upd=()=>fixo.classList.toggle('on',!heroVis&&!formVis);
+new IntersectionObserver(([e])=>{heroVis=e.isIntersecting;upd()},{threshold:.15}).observe($('.hero'));
+new IntersectionObserver(([e])=>{formVis=e.isIntersecting;upd()}).observe($('#pedido'));
+// máscara do WhatsApp
+f.whats.addEventListener('input',()=>{let d=f.whats.value.replace(/\D/g,'').slice(0,11);
+  f.whats.value=d.length>10?`(${d.slice(0,2)}) ${d.slice(2,3)} ${d.slice(3,7)}-${d.slice(7)}`:d.length>6?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
+}
+</script>
+</body>
+</html>
