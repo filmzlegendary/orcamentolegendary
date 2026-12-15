@@ -332,17 +332,39 @@ f.addEventListener('submit',e=>{
   if(at<sets.length-1){passo(at+1);topo();return}
   if(f.botcheck.checked)return;
   const d=dados(),cod=codigo(d),linhas=texto(d);
-  const zap=`https://wa.me/${WHATS}?text=`+encodeURIComponent(`Olá, Legendary Films! Acabamos de montar nosso pedido no site.\n\n${linhas.slice(0,2).join('\n')}\n\nCódigo do pedido:\n${cod}`);
+  const zap=`https://wa.me/${WHATS}?text=`+encodeURIComponent(mensagem(d));
   // mostra a tela final na hora; o envio acontece por trás
   f.hidden=true;$('.topo').hidden=true;$('#fim').hidden=false;$('#zap').href=zap;
   $('#fimTxt').textContent=`${d.noiva} e ${d.noivo}, o pedido de vocês está pronto! Agora é só tocar no botão abaixo e nos mandar pelo WhatsApp: a mensagem já vai escrita, e a gente começa a preparar a proposta exclusiva de vocês.`;
   $('#fim').scrollIntoView({behavior:'smooth'});
   enviar(d,cod,linhas);
 });
+// mensagem do WhatsApp: resumo elegante, sem código (o código vai só no e-mail)
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function lista(a){return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0]||''}
+function mensagem(d){
+  const [Y,M,D]=(d.data||'').split('-');
+  const quando=Y?`${+D} de ${MESES[+M-1]} de ${Y}`:'';
+  const cob=d.itens.filter(i=>COB.some(c=>c[0]===i)).map(nome);
+  const ext=d.itens.filter(i=>EXT.some(c=>c[0]===i)).map(i=>i==='reel'?'Reel para as redes':nome(i));
+  const L=[`Olá, Legendary Films!`,``,`Somos *${d.noiva} & ${d.noivo}* e acabamos de montar o pedido do filme do nosso casamento pelo site.`,``,`*O grande dia*`];
+  L.push([quando,d.cidade].filter(Boolean).join(' · '));
+  if(d.local_cer)L.push(`Cerimônia: ${d.local_cer}`);
+  if(d.local_rec)L.push(`Recepção: ${d.local_rec}`);
+  if(d.conv)L.push(`Convidados: ${d.conv.toLowerCase()}`);
+  L.push(``,`*O que sonhamos para o filme*`);
+  if(cob.length)L.push(lista(cob));
+  L.push(d.sf?`Short Film de ${nome(d.sf)}`:'Short Film: queremos ajuda para escolher a duração');
+  if(ext.length)L.push(lista(ext));
+  if(d.obs)L.push(``,`_${d.obs.replace(/\s*\n+\s*/g," ").replace(/_/g,"")}_`);
+  L.push(``,`Ficamos no aguardo da nossa proposta!`);
+  return L.join('\n');
+}
 // formulário simples (sem JSON): o navegador não precisa de uma consulta extra antes de enviar
 function corpo(d,cod,linhas){
   const fd=new FormData();
-  const add=(k,v)=>fd.append(k,v);
+  // nomes dos campos sem acento: o serviço de e-mail estraga acentos só nos títulos
+  const add=(k,v)=>fd.append(k.normalize('NFD').replace(/[\u0300-\u036f]/g,''),v);
   add('access_key',WEB3FORMS_KEY);add('subject',`Novo pedido de proposta: ${d.noiva} & ${d.noivo}`);add('from_name','Site Legendary Films');add('replyto',d.email);
   add('Noiva',d.noiva);add('Noivo',d.noivo);add('E-mail',d.email);add('WhatsApp',d.whats);
   linhas.slice(1).forEach(l=>{const[k,...r]=l.split(': ');add(k,r.join(': '))});
